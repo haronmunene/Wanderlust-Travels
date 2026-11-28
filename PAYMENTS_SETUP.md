@@ -22,11 +22,12 @@ deployment uses the M-Pesa sandbox. Free services can sleep when idle and take
 about a minute to wake; their local filesystem is temporary.
 
 After the first deploy, add the following variables under the service's
-**Environment** settings. Use the same values as the local `.env`, but enter
-secret values directly in Render; never commit them:
+**Environment** settings. Enter secret values directly in Render; never commit
+them:
 
 - Daraja sandbox: `MPESA_CONSUMER_KEY`, `MPESA_CONSUMER_SECRET`,
-  `MPESA_SHORTCODE`, `MPESA_PASSKEY`, and `MPESA_CALLBACK_URL`.
+  `MPESA_SHORTCODE`, and `MPESA_PASSKEY`. `MPESA_ENV=sandbox` and the public
+  HTTPS `MPESA_CALLBACK_URL` are already set in `render.yaml`.
 - Email: `CONTACT_RECIPIENT` and `RESEND_API_KEY`. The Blueprint selects
   `CONTACT_EMAIL_PROVIDER=resend`; `RESEND_FROM` defaults to
   `onboarding@resend.dev`.
@@ -39,8 +40,7 @@ Free plan blocks outbound SMTP on port 587, which is why the deployed service
 uses the Resend HTTPS API instead. Local development can continue to use Gmail
 SMTP.
 
-The callback must use the Render HTTPS URL and end in
-`/api/mpesa/callback`. Save environment changes and trigger a deploy. Check
+Save environment changes and trigger a deploy. Check
 `/api/health` on the public URL; its configuration flags do not test provider
 connectivity, so also try a contact email and an assistant message.
 

@@ -9,6 +9,8 @@ services:
     envVars:
       - key: MPESA_ENV
         value: sandbox
+      - key: MPESA_CALLBACK_URL
+        value: https://wanderlust-travels-1xtb.onrender.com/api/mpesa/callback
       - key: SMTP_HOST
         value: smtp.gmail.com
       - key: SMTP_PORT

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Choose a payment method for a Wanderlust Travels demo trip. No real payment is processed.">
+  <meta name="theme-color" content="#102a43">
+  <title>Payment Options | Wanderlust Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="assistant.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="top">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="brand" href="Home.html#top" aria-label="Wanderlust Travels home"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">wanderlust<span>travels</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="primary-menu">
+        <a class="nav-link" href="Home.html#top">Home</a>
+        <a class="nav-link" href="Home.html#destinations">Destinations</a>
+        <a class="nav-link" href="Home.html#experiences">Tours &amp; Packages</a>
+        <a class="nav-link" href="About.html">About Us</a>
+        <a class="nav-link" href="Contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="checkout-section">
+    <div class="container checkout-layout">
+      <section class="checkout-card" aria-labelledby="checkout-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PAYMENT METHODS</p>
+        <h1 id="checkout-title">Choose how you'd like to pay</h1>
+        <p>Prepare an M-Pesa test using Safaricom Daraja sandbox. Once sandbox credentials and a public HTTPS callback are configured, requests use a fixed KES 1 test amount; no live payment will be taken.</p>
+        <form id="checkout-form">
+          <fieldset class="payment-options">
+            <legend>Preferred payment method</legend>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="M-Pesa" required checked>
+              <span><strong>M-Pesa (Daraja sandbox)</strong><span>Send a test STK prompt to your Kenyan mobile number.</span></span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="Bank transfer" required>
+              <span><strong>Bank transfer</strong><span>Not connected yet. A verified bank/gateway integration is needed before transfers can be accepted.</span></span>
+            </label>
+          </fieldset>
+          <div class="search-field mpesa-phone-field" id="mpesa-phone-field">
+            <label for="mpesa-phone">M-Pesa phone number</label>
+            <input id="mpesa-phone" name="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" pattern="(?:\+?254|0)?[17][0-9]{8}" required>
+            <small>Use a Kenyan number registered for the Daraja sandbox.</small>
+          </div>
+          <p class="checkout-notice">Sandbox only. The site does not store your phone number. Bank transfer is not available until a verified provider and account are configured.</p>
+          <button class="button button-primary" id="checkout-submit" type="submit">Send sandbox prompt <span aria-hidden="true">→</span></button>
+          <p id="checkout-message" class="checkout-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR TRIP IDEA</p>
+        <h2 id="checkout-summary-title">A journey to look forward to.</h2>
+        <p id="checkout-trip-name" class="summary-detail">A Wanderlust Travels trip</p>
+        <p id="checkout-trip-dates"></p>
+        <p class="planning-disclaimer">No prices, availability, reservation, or payment are confirmed on this demo page.</p>
+        <a class="checkout-back" id="checkout-back-link" href="Home.html#destinations">← Back to exploring</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom"><p>© <span id="current-year">2026</span> Wanderlust Travels. Payment demo only.</p><a href="Home.html#top">Back to home <span aria-hidden="true">↑</span></a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

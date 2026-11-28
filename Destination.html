@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore destination guides and travel inspiration from Wanderlust Travels.">
+  <meta name="theme-color" content="#102a43">
+  <title>Explore a Destination | Wanderlust Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="assistant.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="top">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="brand" href="Home.html#top" aria-label="Wanderlust Travels home">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wanderlust<span>travels</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="primary-menu">
+        <a class="nav-link" href="Home.html#top">Home</a>
+        <a class="nav-link" href="Home.html#destinations">Destinations</a>
+        <a class="nav-link" href="Home.html#experiences">Tours &amp; Packages</a>
+        <a class="nav-link" href="About.html">About Us</a>
+        <a class="nav-link" href="Contact.html">Contact</a>
+        <a class="button button-primary nav-cta" data-destination-link href="Home.html#trip-search">Plan Your Trip <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div data-destination-content>
+      <section class="destination-hero" aria-labelledby="destination-title">
+        <img id="destination-image" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" alt="" fetchpriority="high">
+        <div class="destination-hero-overlay"></div>
+        <div class="container destination-hero-content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="Home.html">Home</a><span aria-hidden="true">/</span><a href="Home.html#destinations">Destinations</a><span aria-hidden="true">/</span><span id="destination-country">Explore</span></nav>
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span id="destination-country-label">A WANDERLUST TRAVEL GUIDE</span></p>
+          <h1 id="destination-title">Discover somewhere wonderful</h1>
+          <p id="destination-tagline" class="destination-tagline"></p>
+          <a class="button button-accent" data-destination-link href="Home.html#trip-search">Plan this trip <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section destination-overview" aria-labelledby="overview-title">
+        <div class="container destination-detail-layout">
+          <div class="destination-main-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A PLACE TO REMEMBER</p>
+            <h2 id="overview-title">A little more about <span id="destination-name-inline">this destination</span></h2>
+            <p id="destination-description" class="destination-description"></p>
+            <div class="destination-facts" aria-label="Destination at a glance">
+              <div><span class="fact-icon" aria-hidden="true">☀</span><p class="fact-label">A lovely time to go</p><strong id="destination-season"></strong></div>
+              <div><span class="fact-icon" aria-hidden="true">◷</span><p class="fact-label">Suggested stay</p><strong id="destination-duration"></strong></div>
+              <div><span class="fact-icon" aria-hidden="true">✦</span><p class="fact-label">The feeling</p><strong id="destination-style"></strong></div>
+            </div>
+
+            <h2 class="subsection-title">Little moments to look forward to</h2>
+            <ul class="destination-highlights" id="destination-highlights"></ul>
+
+            <h2 class="subsection-title">A three-day taste of the journey</h2>
+            <p class="itinerary-note">Just a starting point — every journey can be shaped around your own pace.</p>
+            <div class="itinerary-grid" id="destination-itinerary"></div>
+          </div>
+
+          <aside class="planning-card" aria-labelledby="planning-title">
+            <p class="eyebrow"><span class="eyebrow-line"></span> START DREAMING</p>
+            <h2 id="planning-title">Make this place yours.</h2>
+            <p>Choose your dates and travel party on the homepage to create a sample trip idea for this destination.</p>
+            <p class="planner-summary" id="planner-summary" role="status" hidden></p>
+            <a class="button button-primary" data-destination-link href="Home.html#trip-search">Explore trip options <span aria-hidden="true">↗</span></a>
+            <a class="button button-accent" data-booking-link href="Booking.html">View payment options <span aria-hidden="true">↗</span></a>
+            <p class="planning-disclaimer">Demo only: no reservations, payments, or availability checks are made.</p>
+            <a class="back-link" href="Home.html#destinations">← Browse all destinations</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="more-destinations" aria-labelledby="more-destinations-title">
+        <div class="container more-destinations-inner">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THERE'S MORE TO DISCOVER</p>
+          <h2 id="more-destinations-title">Keep following your curiosity.</h2>
+          <div class="more-destination-links">
+            <a href="Destination.html?place=maasai-mara">Maasai Mara <span aria-hidden="true">↗</span></a>
+            <a href="Destination.html?place=zanzibar">Zanzibar <span aria-hidden="true">↗</span></a>
+            <a href="Destination.html?place=santorini">Santorini <span aria-hidden="true">↗</span></a>
+            <a href="Destination.html?place=bali">Bali <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="destination-not-found" id="destination-not-found" aria-labelledby="not-found-title" hidden>
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-line"></span> LET'S FIND ANOTHER WAY</p>
+        <h1 id="not-found-title">We couldn't find that destination.</h1>
+        <p>Try one of our destination guides, or head back to the homepage to start exploring.</p>
+        <a class="button button-primary" href="Home.html#destinations">Browse destinations <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-main">
+      <div class="footer-about">
+        <a class="brand brand-footer" href="Home.html#top" aria-label="Wanderlust Travels home"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">wanderlust<span>travels</span></span></a>
+        <p>Thoughtful journeys, meaningful moments, and a little more wonder in every mile. Your next story starts here.</p>
+        <div class="social-links" aria-label="Social media">
+          <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noreferrer">f</a>
+          <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noreferrer">ig</a>
+          <a href="https://x.com/" aria-label="X" target="_blank" rel="noreferrer">𝕏</a>
+          <a href="https://www.youtube.com/" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a>
+        </div>
+      </div>
+      <div class="footer-column"><h2>Quick Links</h2><a href="Home.html#top">Home</a><a href="Home.html#destinations">Destinations</a><a href="Home.html#experiences">Tours</a><a href="About.html">About Us</a><a href="Contact.html">Contact</a></div>
+      <div class="footer-column"><h2>Popular Destinations</h2><a href="Destination.html?place=maasai-mara">Kenya</a><a href="Destination.html?place=zanzibar">Tanzania</a><a href="Destination.html?place=santorini">Greece</a><a href="Destination.html?place=bali">Indonesia</a></div>
+      <div class="footer-column footer-contact"><h2>Get in Touch</h2><a href="mailto:haronmunenemuriuki@gmail.com">haronmunenemuriuki@gmail.com</a><a href="tel:+254700000000">+254 700 000 000</a><p>Nairobi, Kenya</p></div>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year">2026</span> Wanderlust Travels. All rights reserved.</p><a href="Home.html#top">Made for the journey <span aria-hidden="true">↑</span></a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

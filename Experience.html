@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find an experience worth traveling for with Wanderlust Travels.">
+  <meta name="theme-color" content="#102a43">
+  <title>Travel Experiences | Wanderlust Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="assistant.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="top">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="brand" href="Home.html#top" aria-label="Wanderlust Travels home"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">wanderlust<span>travels</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="primary-menu">
+        <a class="nav-link" href="Home.html#top">Home</a>
+        <a class="nav-link" href="Home.html#destinations">Destinations</a>
+        <a class="nav-link" href="Home.html#experiences">Tours &amp; Packages</a>
+        <a class="nav-link" href="About.html">About Us</a>
+        <a class="nav-link" href="Contact.html">Contact</a>
+        <a class="button button-primary nav-cta" href="Booking.html">Payment options <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div data-experience-content>
+      <section class="experience-detail-hero" aria-labelledby="experience-title">
+        <img id="experience-image" src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" alt="">
+        <div class="experience-detail-overlay"></div>
+        <div class="container experience-detail-content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="Home.html">Home</a><span aria-hidden="true">/</span><a href="Home.html#experiences">Experiences</a><span aria-hidden="true">/</span><span id="experience-breadcrumb">Explore</span></nav>
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span id="experience-kicker">TRAVEL YOUR WAY</span></p>
+          <h1 id="experience-title">Find your next experience</h1>
+          <p class="destination-tagline" id="experience-tagline"></p>
+          <a class="button button-accent" data-experience-booking-link href="Booking.html">Explore payment options <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="experience-overview-title">
+        <div class="container experience-detail-layout">
+          <div class="destination-main-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A JOURNEY MADE FOR YOU</p>
+            <h2 class="subsection-title" id="experience-overview-title">What makes it special</h2>
+            <p id="experience-description" class="destination-description"></p>
+            <h2 class="subsection-title">A few moments to look forward to</h2>
+            <ul id="experience-highlights" class="experience-highlights"></ul>
+          </div>
+          <aside class="planning-card" aria-labelledby="experience-planning-title">
+            <p class="eyebrow"><span class="eyebrow-line"></span> START PLANNING</p>
+            <h2 id="experience-planning-title">Make this journey yours.</h2>
+            <p>Choose an experience to explore the available demo payment options. No booking or payment is made on this site.</p>
+            <a class="button button-primary" data-experience-booking-link href="Booking.html">Choose a payment option <span aria-hidden="true">↗</span></a>
+            <a class="back-link" href="Home.html#experiences">← Browse all experiences</a>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <section class="experience-not-found" id="experience-not-found" aria-labelledby="experience-not-found-title" hidden>
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-line"></span> LET'S FIND ANOTHER WAY</p>
+        <h1 id="experience-not-found-title">We couldn't find that experience.</h1>
+        <p>Choose one of our travel experiences or head back to the homepage.</p>
+        <a class="button button-primary" href="Home.html#experiences">Browse experiences <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom"><p>© <span id="current-year">2026</span> Wanderlust Travels. Demo experience guide.</p><a href="Home.html#top">Back to home <span aria-hidden="true">↑</span></a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

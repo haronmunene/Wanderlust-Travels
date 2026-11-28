@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find your next unforgettable adventure with Wanderlust Travels. Explore thoughtfully planned trips, beautiful destinations, and experiences worth traveling for.">
+  <meta name="theme-color" content="#102a43">
+  <title>Wanderlust Travels | Find Your Next Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="assistant.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="top">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Wanderlust Travels home">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wanderlust<span>travels</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="primary-menu">
+        <a class="nav-link" href="#top">Home</a>
+        <a class="nav-link" href="#destinations">Destinations</a>
+        <a class="nav-link" href="#experiences">Tours &amp; Packages</a>
+        <a class="nav-link" href="About.html">About Us</a>
+        <a class="nav-link" href="Contact.html">Contact</a>
+        <a class="button button-primary nav-cta" href="#trip-search">Book Your Trip <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- A welcoming hero introduces the brand and gives visitors a quick way to start planning. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> THE WORLD IS WAITING</p>
+        <h1 id="hero-title">Discover the World,<br>One Journey at a Time.</h1>
+        <p class="hero-description">Explore breathtaking destinations, experience different cultures, and create unforgettable memories with Wanderlust Travels.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="#destinations">Explore Destinations <span aria-hidden="true">↗</span></a>
+          <a class="button button-glass" href="#experiences"><span class="play-icon" aria-hidden="true">▶</span> Discover Our Tours</a>
+        </div>
+      </div>
+      <div class="container search-container" id="trip-search">
+        <form class="trip-search" id="trip-search-form" novalidate>
+          <div class="search-field">
+            <label for="destination">Destination</label>
+            <select id="destination" name="destination" required>
+              <option value="">Where to?</option>
+              <option value="Maasai Mara, Kenya">Maasai Mara, Kenya</option>
+              <option value="Zanzibar, Tanzania">Zanzibar, Tanzania</option>
+              <option value="Santorini, Greece">Santorini, Greece</option>
+              <option value="Bali, Indonesia">Bali, Indonesia</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="check-in">Check-in</label>
+            <input id="check-in" name="check-in" type="date" required>
+          </div>
+          <div class="search-field">
+            <label for="check-out">Check-out</label>
+            <input id="check-out" name="check-out" type="date" required>
+          </div>
+          <div class="search-field">
+            <label for="travelers">Travelers</label>
+            <select id="travelers" name="travelers" required>
+              <option value="1">1 traveler</option>
+              <option value="2" selected>2 travelers</option>
+              <option value="3">3 travelers</option>
+              <option value="4">4 travelers</option>
+              <option value="5">5+ travelers</option>
+            </select>
+          </div>
+          <button class="button button-primary search-button" type="submit"><span aria-hidden="true">⌕</span> Search Trips</button>
+          <p class="form-message search-message" id="search-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Four destination cards showcase a mix of wildlife, island, and cultural escapes. -->
+    <section class="section destinations-section" id="destinations" aria-labelledby="destinations-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> FIND YOUR SOMEWHERE</p>
+            <h2 id="destinations-title">Explore Popular Destinations</h2>
+          </div>
+          <p class="section-intro">Find inspiration for your next unforgettable adventure.</p>
+        </div>
+        <div class="destination-grid">
+          <article class="destination-card">
+            <a class="card-image-link" href="Destination.html?place=maasai-mara" aria-label="Explore Maasai Mara, Kenya">
+              <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Elephants roaming across an African savanna" loading="lazy">
+              <span class="image-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="destination-info">
+              <p class="card-location">KENYA <span aria-hidden="true">·</span> EAST AFRICA</p>
+              <h3>Maasai Mara</h3>
+              <p>Follow the wild across golden plains and witness nature at its most extraordinary.</p>
+              <a class="text-link" href="Destination.html?place=maasai-mara">Explore Destination <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="destination-card">
+            <a class="card-image-link" href="Destination.html?place=zanzibar" aria-label="Explore Zanzibar, Tanzania">
+              <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Turquoise tropical water breaking into white sand" loading="lazy">
+              <span class="image-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="destination-info">
+              <p class="card-location">TANZANIA <span aria-hidden="true">·</span> INDIAN OCEAN</p>
+              <h3>Zanzibar</h3>
+              <p>Slow down to island time among warm turquoise waters and storied streets.</p>
+              <a class="text-link" href="Destination.html?place=zanzibar">Explore Destination <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="destination-card">
+            <a class="card-image-link" href="Destination.html?place=santorini" aria-label="Explore Santorini, Greece">
+              <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Whitewashed Santorini buildings above the Aegean Sea" loading="lazy">
+              <span class="image-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="destination-info">
+              <p class="card-location">GREECE <span aria-hidden="true">·</span> CYCLADES</p>
+              <h3>Santorini</h3>
+              <p>Chase sunset views, blue-domed rooftops, and the magic of the Aegean.</p>
+              <a class="text-link" href="Destination.html?place=santorini">Explore Destination <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="destination-card">
+            <a class="card-image-link" href="Destination.html?place=bali" aria-label="Explore Bali, Indonesia">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Lush green Balinese temple surrounded by tropical forest" loading="lazy">
+              <span class="image-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="destination-info">
+              <p class="card-location">INDONESIA <span aria-hidden="true">·</span> BALI</p>
+              <h3>Bali</h3>
+              <p>Find your balance in a place of emerald rice terraces and island spirit.</p>
+              <a class="text-link" href="Destination.html?place=bali">Explore Destination <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience-led trips help travelers choose how they want to explore. -->
+    <section class="section experiences-section" id="experiences" aria-labelledby="experiences-title">
+      <div class="container">
+        <div class="section-heading section-heading-centered">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> TRAVEL YOUR WAY <span class="eyebrow-line"></span></p>
+            <h2 id="experiences-title">Experiences Worth Traveling For</h2>
+          </div>
+          <p class="section-intro">The best journeys are the ones that make you feel something.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <a class="experience-image experience-image-link" href="Experience.html?type=wildlife-safaris" aria-label="Explore Wildlife Safaris"><img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Safari vehicle watching wildlife on the African savanna" loading="lazy"><span class="experience-number">01</span></a>
+            <div class="experience-info"><p class="card-location">GET CLOSER TO THE WILD</p><h3><a class="experience-title-link" href="Experience.html?type=wildlife-safaris">Wildlife Safaris</a></h3><p>Meet the untamed beauty of Africa with unforgettable days on the savanna.</p><a class="text-link" href="Experience.html?type=wildlife-safaris">Explore Safari Experiences <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="experience-card">
+            <a class="experience-image experience-image-link" href="Experience.html?type=beach-getaways" aria-label="Explore Beach Getaways"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Palm-lined tropical beach beside clear blue water" loading="lazy"><span class="experience-number">02</span></a>
+            <div class="experience-info"><p class="card-location">FIND YOUR OWN HORIZON</p><h3><a class="experience-title-link" href="Experience.html?type=beach-getaways">Beach Getaways</a></h3><p>Trade your everyday view for soft sands, sea air, and island rhythms.</p><a class="text-link" href="Experience.html?type=beach-getaways">Explore Beach Getaways <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="experience-card">
+            <a class="experience-image experience-image-link" href="Experience.html?type=mountain-adventures" aria-label="Explore Mountain Adventures"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Sunlight over a dramatic range of mountain peaks" loading="lazy"><span class="experience-number">03</span></a>
+            <div class="experience-info"><p class="card-location">TAKE THE SCENIC ROUTE</p><h3><a class="experience-title-link" href="Experience.html?type=mountain-adventures">Mountain Adventures</a></h3><p>Step into the fresh air, follow the trail, and find a new perspective.</p><a class="text-link" href="Experience.html?type=mountain-adventures">Explore Mountain Adventures <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple benefits explain what makes planning with Wanderlust different. -->
+    <section class="section why-section" id="why-us" aria-labelledby="why-title">
+      <div class="container why-layout">
+        <div class="why-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE WANDERLUST DIFFERENCE</p>
+          <h2 id="why-title">Why Travel With Wanderlust?</h2>
+          <p class="section-intro">A great trip is about more than where you go. It's how the whole journey makes you feel.</p>
+          <a class="button button-primary" href="About.html">Get to Know Us <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-item"><span class="feature-icon" aria-hidden="true">✦</span><div><h3>Carefully Selected Destinations</h3><p>Places chosen for their beauty, character, and unforgettable moments.</p></div></article>
+          <article class="feature-item"><span class="feature-icon" aria-hidden="true">♡</span><div><h3>Affordable Travel Packages</h3><p>Thoughtful options that make extraordinary journeys feel within reach.</p></div></article>
+          <article class="feature-item"><span class="feature-icon" aria-hidden="true">⌖</span><div><h3>Experienced Travel Guides</h3><p>Local knowledge and friendly guidance make every day more meaningful.</p></div></article>
+          <article class="feature-item"><span class="feature-icon" aria-hidden="true">✧</span><div><h3>Personalized Travel Experiences</h3><p>Flexible inspiration to help shape a trip that feels entirely yours.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- A high-impact offer banner links directly to the trip search form. -->
+    <section class="offer-section" aria-labelledby="offer-title">
+      <div class="offer-overlay"></div>
+      <div class="container offer-content">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER</p>
+        <h2 id="offer-title">Your Next Adventure<br>Starts Here!</h2>
+        <p>Discover amazing destinations and enjoy unforgettable travel experiences. Start planning your next journey today.</p>
+        <a class="button button-accent" href="#trip-search">Explore Travel Packages <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- Testimonials below are illustrative demonstration content, not verified reviews. -->
+    <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> KIND WORDS FROM THE ROAD</p><h2 id="testimonials-title">What Our Travelers Say</h2></div>
+          <p class="section-intro">A little inspiration from journeys worth remembering.</p>
+        </div>
+        <p class="demo-note">Sample testimonials for demonstration purposes.</p>
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“The Mara felt like another world. Every detail was so thoughtfully planned, and watching the sunrise over the plains is a memory I'll keep forever.”</blockquote>
+            <div class="traveler"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy"><div><strong>Amara N.</strong><span>Safari in Kenya</span></div></div>
+          </article>
+          <article class="testimonial-card testimonial-featured">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“From the first idea to our last sunset, the trip felt completely ours. Zanzibar was beautiful, but the care behind the experience made it special.”</blockquote>
+            <div class="traveler"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy"><div><strong>Daniel K.</strong><span>Island escape in Zanzibar</span></div></div>
+          </article>
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Bali was everything we hoped for and so much more. We found hidden corners, met lovely people, and came home already dreaming of the next trip.”</blockquote>
+            <div class="traveler"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy"><div><strong>Leila M.</strong><span>Island discovery in Bali</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter feedback is local-only; this demo does not submit data to a backend. -->
+    <section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="container newsletter-layout">
+        <div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A LITTLE WANDERLUST, DELIVERED</p><h2 id="newsletter-title">Get Travel Inspiration<br>Straight to Your Inbox</h2><p>Subscribe to receive travel inspiration, destination guides, exclusive offers, and exciting travel updates.</p></div>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email">Your email address</label>
+          <div class="newsletter-input-row"><input id="newsletter-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required><button class="button button-accent" type="submit">Subscribe <span aria-hidden="true">→</span></button></div>
+          <p class="form-message newsletter-message" id="newsletter-message" role="status" aria-live="polite">A friendly demo only — your email won't be sent or stored.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-main">
+      <div class="footer-about">
+        <a class="brand brand-footer" href="#top" aria-label="Wanderlust Travels home"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">wanderlust<span>travels</span></span></a>
+        <p>Thoughtful journeys, meaningful moments, and a little more wonder in every mile. Your next story starts here.</p>
+        <div class="social-links" aria-label="Social media">
+          <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noreferrer">f</a>
+          <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noreferrer">ig</a>
+          <a href="https://x.com/" aria-label="X" target="_blank" rel="noreferrer">𝕏</a>
+          <a href="https://www.youtube.com/" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a>
+        </div>
+      </div>
+      <div class="footer-column"><h2>Quick Links</h2><a href="#top">Home</a><a href="#destinations">Destinations</a><a href="#experiences">Tours</a><a href="About.html">About Us</a><a href="Contact.html">Contact</a></div>
+      <div class="footer-column"><h2>Popular Destinations</h2><a href="Destination.html?place=maasai-mara">Kenya</a><a href="Destination.html?place=zanzibar">Tanzania</a><a href="Destination.html?place=santorini">Greece</a><a href="Destination.html?place=bali">Indonesia</a></div>
+      <div class="footer-column footer-contact"><h2>Get in Touch</h2><a href="mailto:haronmunenemuriuki@gmail.com">haronmunenemuriuki@gmail.com</a><a href="tel:+254700000000">+254 700 000 000</a><p>Nairobi, Kenya</p></div>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year">2026</span> Wanderlust Travels. All rights reserved.</p><a href="#top">Made for the journey <span aria-hidden="true">↑</span></a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+payments.sqlite3
+payments.sqlite3-shm
+payments.sqlite3-wal
+.pytest_cache/

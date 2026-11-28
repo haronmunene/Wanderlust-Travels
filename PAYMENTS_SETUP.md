@@ -5,7 +5,8 @@ Daraja API requests from the server. It is locked to the Safaricom sandbox;
 it cannot send requests to the live M-Pesa API. The sandbox STK request always
 uses a fixed KES 1 test amount. Bank transfer is not connected.
 
-The Flask server also delivers Contact page messages over SMTP and provides
+The Flask server also delivers Contact page messages over SMTP locally or
+through Resend's HTTPS API on Render, and provides
 the site-wide AI travel assistant through the OpenAI API. Both services require
 local credentials before they can send real requests.
 
@@ -14,8 +15,11 @@ local credentials before they can send real requests.
 The root `render.yaml` configures a Python web service and runs Flask through
 Gunicorn. Commit the project to a GitHub repository (do not include `.env`),
 create a Render account, and use **New + → Blueprint** to connect that
-repository. Render reads `render.yaml`, builds from `requirements.txt`, and
-provides a public `onrender.com` URL. The deployment uses the M-Pesa sandbox.
+repository. It explicitly selects Render's **Free** web plan to avoid paid
+instances and billing-card requirements. Render reads `render.yaml`, builds
+from `requirements.txt`, and provides a public `onrender.com` URL. The
+deployment uses the M-Pesa sandbox. Free services can sleep when idle and take
+about a minute to wake; their local filesystem is temporary.
 
 After the first deploy, add the following variables under the service's
 **Environment** settings. Use the same values as the local `.env`, but enter
@@ -23,8 +27,17 @@ secret values directly in Render; never commit them:
 
 - Daraja sandbox: `MPESA_CONSUMER_KEY`, `MPESA_CONSUMER_SECRET`,
   `MPESA_SHORTCODE`, `MPESA_PASSKEY`, and `MPESA_CALLBACK_URL`.
-- Email: `CONTACT_RECIPIENT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM`.
+- Email: `CONTACT_RECIPIENT` and `RESEND_API_KEY`. The Blueprint selects
+  `CONTACT_EMAIL_PROVIDER=resend`; `RESEND_FROM` defaults to
+  `onboarding@resend.dev`.
 - Assistant: `OPENAI_API_KEY`.
+
+On Resend's free onboarding sender, the recipient address must be verified for
+your Resend account. For delivery to other recipients, verify a domain in
+Resend and set `RESEND_FROM` to an address at that verified domain. Render's
+Free plan blocks outbound SMTP on port 587, which is why the deployed service
+uses the Resend HTTPS API instead. Local development can continue to use Gmail
+SMTP.
 
 The callback must use the Render HTTPS URL and end in
 `/api/mpesa/callback`. Save environment changes and trigger a deploy. Check

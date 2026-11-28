@@ -2,6 +2,7 @@ services:
   - type: web
     name: wanderlust-travels
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn --bind 0.0.0.0:$PORT app:app --workers 1 --threads 4 --timeout 60
     healthCheckPath: /api/health
@@ -16,5 +17,9 @@ services:
         value: "true"
       - key: SMTP_USE_SSL
         value: "false"
+      - key: CONTACT_EMAIL_PROVIDER
+        value: resend
+      - key: RESEND_FROM
+        value: onboarding@resend.dev
       - key: OPENAI_MODEL
         value: gpt-4o-mini

@@ -171,6 +171,7 @@ class PaymentApiTests(unittest.TestCase):
 
 class ContactAndAssistantTests(unittest.TestCase):
     def setUp(self):
+        os.environ["CONTACT_EMAIL_PROVIDER"] = "smtp"
         os.environ["CONTACT_RECIPIENT"] = "travel@example.test"
         os.environ["SMTP_HOST"] = "smtp.example.test"
         os.environ["SMTP_PORT"] = "587"
@@ -179,6 +180,8 @@ class ContactAndAssistantTests(unittest.TestCase):
         os.environ["SMTP_FROM"] = "site@example.test"
         os.environ["SMTP_USE_TLS"] = "true"
         os.environ["SMTP_USE_SSL"] = "false"
+        os.environ["RESEND_API_KEY"] = ""
+        os.environ["RESEND_FROM"] = "onboarding@resend.dev"
         os.environ["OPENAI_API_KEY"] = ""
         os.environ["OPENAI_MODEL"] = "gpt-4o-mini"
         payment_app.app.config["TESTING"] = True
@@ -235,6 +238,45 @@ class ContactAndAssistantTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 503)
         mock_smtp.assert_not_called()
+
+    @patch.object(payment_app.requests, "post")
+    @patch.object(payment_app.smtplib, "SMTP")
+    def test_contact_form_sends_via_resend_https_api(self, mock_smtp, mock_post):
+        os.environ["CONTACT_EMAIL_PROVIDER"] = "resend"
+        os.environ["RESEND_API_KEY"] = "test-resend-key"
+        mock_post.return_value.json.return_value = {"id": "email-test-id"}
+
+        response = self.client.post(
+            "/api/contact",
+            json={
+                "name": "A Traveler",
+                "email": "traveler@example.test",
+                "subject": "Planning a safari",
+                "message": "I would like to learn about your safari trips.",
+            },
+        )
+
+        self.assertEqual(response.status_code, 202)
+        self.assertEqual(mock_post.call_args.args[0], "https://api.resend.com/emails")
+        self.assertEqual(mock_post.call_args.kwargs["headers"]["Authorization"], "Bearer test-resend-key")
+        self.assertEqual(mock_post.call_args.kwargs["json"]["to"], ["travel@example.test"])
+        self.assertEqual(mock_post.call_args.kwargs["json"]["reply_to"], "traveler@example.test")
+        mock_smtp.assert_not_called()
+
+    @patch.object(payment_app.requests, "post")
+    def test_resend_contact_reports_missing_api_key(self, mock_post):
+        os.environ["CONTACT_EMAIL_PROVIDER"] = "resend"
+        response = self.client.post(
+            "/api/contact",
+            json={
+                "name": "A Traveler",
+                "email": "traveler@example.test",
+                "subject": "Planning a safari",
+                "message": "I would like to learn about your safari trips.",
+            },
+        )
+        self.assertEqual(response.status_code, 503)
+        mock_post.assert_not_called()
 
     @patch.object(payment_app.requests, "post")
     def test_assistant_sends_chat_to_openai_and_returns_answer(self, mock_post):

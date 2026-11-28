@@ -71,6 +71,13 @@ class AssistantConfigurationError(Exception):
     pass
 
 
+def _contact_email_provider():
+    provider = os.getenv("CONTACT_EMAIL_PROVIDER", "smtp").strip().lower()
+    if provider not in {"smtp", "resend"}:
+        raise EmailConfigurationError("Choose a supported contact email provider.")
+    return provider
+
+
 def _smtp_settings():
     settings = {
         "host": os.getenv("SMTP_HOST", "").strip(),
@@ -101,6 +108,24 @@ def _smtp_settings():
     settings["use_tls"] = use_tls == "true"
     if settings["use_ssl"] and settings["use_tls"]:
         raise EmailConfigurationError("Use either SMTP SSL or STARTTLS, not both.")
+    return settings
+
+
+def _resend_settings():
+    settings = {
+        "api_key": os.getenv("RESEND_API_KEY", "").strip(),
+        "sender": os.getenv("RESEND_FROM", "").strip(),
+        "recipient": os.getenv("CONTACT_RECIPIENT", "").strip(),
+    }
+    if not all(settings.values()):
+        raise EmailConfigurationError("Email delivery is not configured yet.")
+
+    email_pattern = r"[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+"
+    if (
+        not re.fullmatch(email_pattern, settings["sender"])
+        or not re.fullmatch(email_pattern, settings["recipient"])
+    ):
+        raise EmailConfigurationError("The configured email address is invalid.")
     return settings
 
 
@@ -261,6 +286,26 @@ def _contact_fields(body):
 
 
 def _deliver_contact_email(name, sender_email, subject, message):
+    if _contact_email_provider() == "resend":
+        settings = _resend_settings()
+        response = requests.post(
+            "https://api.resend.com/emails",
+            headers={"Authorization": f"Bearer {settings['api_key']}"},
+            json={
+                "from": settings["sender"],
+                "to": [settings["recipient"]],
+                "reply_to": sender_email,
+                "subject": f"Wanderlust Travels enquiry: {subject}",
+                "text": f"Name: {name}\nEmail: {sender_email}\n\n{message}",
+            },
+            timeout=(5, 20),
+        )
+        response.raise_for_status()
+        result = response.json()
+        if not isinstance(result, dict) or not isinstance(result.get("id"), str):
+            raise ValueError("Resend did not confirm the email request.")
+        return
+
     settings = _smtp_settings()
     email = EmailMessage()
     email["From"] = settings["sender"]
@@ -383,7 +428,10 @@ def health():
     except PaymentConfigurationError:
         configured = False
     try:
-        _smtp_settings()
+        if _contact_email_provider() == "resend":
+            _resend_settings()
+        else:
+            _smtp_settings()
         contact_configured = True
     except EmailConfigurationError:
         contact_configured = False
@@ -414,7 +462,7 @@ def send_contact_message():
         _deliver_contact_email(name, sender_email, subject, message)
     except EmailConfigurationError as error:
         return jsonify({"error": str(error)}), 503
-    except (smtplib.SMTPException, OSError):
+    except (requests.RequestException, smtplib.SMTPException, OSError, ValueError):
         logger.warning("Contact message email delivery failed.")
         return jsonify({"error": "We could not send your message just now. Please try again later."}), 502
 
